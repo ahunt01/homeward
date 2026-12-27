@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homeward • Galway trip desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#143633;font:15px/1.48 system-ui,sans-serif}
+main,nav{max-width:1150px;margin:auto;padding:0 4%}
+nav,.row,.pair,header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding-top:22px;padding-bottom:22px}.word{font-size:23px;letter-spacing:-1px;font-weight:800;display:flex;align-items:center;gap:9px}
+small,.small{font-size:13px;color:#516862}p,h1,h2,h3{margin:0}
+header{background:#103f3b;color:white;position:relative;overflow:hidden;padding:32px 36px;border-radius:22px}
+header>div{z-index:1}header svg{position:absolute;right:0;bottom:0;height:100%;opacity:.55}
+h1{font:normal clamp(30px,5vw,56px)/1.16 Georgia,serif;letter-spacing:-1.6px;margin:12px 0}
+#take{max-width:620px;color:#e3f7ef}h2{font-size:21px;letter-spacing:-.7px}b,strong{font-weight:680}
+.kicker{font-size:11px;font-weight:750;letter-spacing:1.55px;color:#f1ce7b;text-transform:uppercase}
+.tools{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:22px 0 15px}
+label{font-size:12px;color:#31544d;font-weight:650}button,input,select{font:inherit;color:inherit;cursor:pointer}
+input[type=number],select{width:100%;min-width:0;display:block;font-size:15px;font-weight:540;border:1px solid #cfd9d1;border-radius:10px;padding:10px;background:white;margin-top:5px;height:44px}
+button{border:1px solid #b5c9bf;background:transparent;padding:9px 14px;border-radius:30px;font-size:13px;font-weight:660}
+[hidden]{display:none!important}#changed{background:#ffefc7;color:#563f14;margin-top:12px}
+button:hover,button[aria-pressed=true]{background:#114b42;color:white}
+.row{flex-wrap:wrap;justify-content:flex-start;gap:8px}.row button:last-child{margin-left:auto}
+#result{margin:30px 0 12px}.card{background:white;border:1px solid #dfe4db;border-radius:16px;margin:10px 0;overflow:hidden}
+.win{border:2px solid #16816e}.tag{display:inline-block;background:#def6e9;color:#11594e;padding:4px 9px;border-radius:6px;font-size:12px;font-weight:650}
+.warn{background:#fff0d9;color:#894308}.neutral{background:#eff2ed;color:#405d55}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.main{display:grid;grid-template-columns:1.35fr 1fr 1fr .8fr;align-items:center;gap:10px;padding:18px 22px}
+.main b,.main small{display:block}.main b{font-size:17px}
+.main .price{text-align:right;font-size:24px;letter-spacing:-.7px;font-weight:750;font-variant-numeric:tabular-nums}
+.price small{letter-spacing:0;font-weight:500}.price small:after{content:" ＋"}details[open] .price small:after{content:" −"}
+.body{border-top:1px dashed #cfdad3;padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.line{display:flex;justify-content:space-between;border-bottom:1px solid #ebefea;padding:5px 0;font-size:14px;gap:8px}
+.box{padding:16px;background:#f2f7f2;border-radius:12px;align-self:start;font-size:14px}
+.box p{margin:8px 0}.box hr{border:0;border-top:1px solid #c9dbd1;margin:14px 0}
+footer{padding:20px 0 40px;color:#536861;font-size:13px}footer p{margin:10px 0}footer summary{font-weight:bold}
+@media(max-width:780px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.main{grid-template-columns:1fr 1fr;padding:14px}.main>div:nth-child(2){text-align:right}.body{grid-template-columns:1fr;gap:14px;padding:14px}header{padding:22px}header svg{opacity:.17}.row button:last-child{margin-left:0}.main b{font-size:15px}nav{flex-wrap:wrap}.pair{flex-wrap:wrap}.tools{gap:9px}button{padding:8px 11px}.main .price{font-size:21px}}
+@media(max-width:460px){.tools{grid-template-columns:1fr 1fr}.word{font-size:20px}.tag{font-size:11px}.main small{font-size:12px}}
+</style></head>
+<body><nav><span class="word"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#11594e"/><path d="M7 16L16 8L25 16M8 22Q12 18 16 22T24 22" fill="none" stroke="#f4d893" stroke-width="2.5"/></svg>Homeward</span><span class="tag neutral" id="source">SOURCE_LABEL</span></nav>
+<main><header><svg viewBox="0 0 370 230" aria-hidden="true"><circle cx="298" cy="85" r="52" fill="#edc469"/><path fill="#257769" d="M0 230L126 119L167 151L210 102L370 179V230"/><path d="M0 230L224 166L260 175L370 125V230" fill="#60a891"/><path d="M20 74Q135 126 186 63T300 31" fill="none" stroke="#d7eedf" stroke-width="2" stroke-dasharray="6 6"/><path d="M282 27L315 26L291 44L294 32Z" fill="#fff"/></svg>
+<div aria-live="polite"><div class="kicker">From Galway · 22–26 Oct 2027 · Two adults</div><h1 id="decision">Where to?</h1><p id="take"></p></div></header>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+<section class="tools" aria-label="Travel preferences">
+<label>Budget for two (€)<input id="budget" type="number" min="0" max="100000" step="1" value="900"></label>
+<label>Pet care / night (€)<input id="pet" type="number" min="0" max="10000" value="32"></label>
+<label>Return bags<select id="bags"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+<label>Leave each (days)<select id="leave"><option>0</option><option selected>1</option><option>2</option></select></label>
+<label>Travel to airport<select id="policy"><option value="any">Cheapest</option><option value="coach">Coach</option><option value="drive">Drive</option></select></label>
+<label>Landing delay<select id="delay"><option value="0">On time</option><option value="20">+20 min</option><option value="40">+40 min</option><option value="90">+90 min</option></select></label></section>
+<div class="row"><button id="early" aria-pressed="false">Home by midnight</button><button id="protect" aria-pressed="false">Allow for 40 more min</button><button id="update" aria-pressed="false">Try €112 Knock fare</button><button id="reset">Reset</button></div>
+<div class="box" id="changed" role="status" hidden></div>
+<div class="pair" id="result"><h2>Door to door</h2><small>Fictional travellers Sol &amp; Kit · Sample quotes only</small></div>
+<div class="box" id="advice" style="background:#e2eee7;margin:12px 0" role="status"></div><div id="list"></div>
+<footer><details><summary>How the agent decides ＋</summary><p>All prices, routes, times and services are invented. DUB means Dublin and NOC means Knock. Compare return fares for two, then choose a coach or a car for each trip. Driving back from another airport requires a €148 private transfer taking 165 minutes to collect the parked car. Each started 24 hours of parking is charged. The €10 per person sample fee applies only on departure from Knock.</p>
+<p>The outbound journey includes two hours at the airport. Allow 40 minutes from landing to the last available coach or car. Pet care is charged per Galway midnight crossed. Each weekday with absence overlapping 09:00–17:00 costs a full leave day per person, except 25 October. Leave is a limit, with no cash value. Home by midnight means before the end of the scheduled landing date.</p>
+<p>Allow for 40 more min checks the same flight and transport twice. It uses your selected delay, then adds a further 40 minutes. Both scenarios must meet every limit. The price shown is for the selected delay. Choose the lowest feasible total, breaking ties by earlier homecoming. Connection times use the supplied gap and minimum. The sample fare drop sets Knock–Porto to €112 per person. All times are Irish local time. No bookings or live schedules.</p></details><p>Homeward · A fictional planning exercise for two. No traveller data is collected.</p></footer></main>
+<script>
+/*ENGINE*/
+/*PATCH*/
+const baseline=/*BASE*/,sheet=/*QUOTES*/,example=/*EXAMPLE*/;
+const $=id=>document.getElementById(id),eu=Homeward.money;
+const active=id=>$(id).getAttribute('aria-pressed')==='true';
+// Compare the previous and current best under identical preferences.
+const imported='SOURCE_LABEL'!=='Offline sample';
+$('update').hidden=imported;
+function explainUpdate(quotes,p,now){
+ const changes=quotes.filter(q=>q.fare!==baseline.find(o=>o.id===q.id)?.fare).map(q=>{
+  const old=baseline.find(o=>o.id===q.id);
+  return q.place+' '+q.out+' → '+q.back+' '+eu(old.fare)+' → '+eu(q.fare)+' each';
+ });
+ if(!changes.length)return 'Quote checked · no fare changes.';
+ const old=Homeward.assess(baseline,p).winner;
+ const describe=w=>w?w.place+' '+w.route+' by '+(w.mode==='drive'?'car':'coach')+' '+eu(w.total):'no trip fits';
+ const delta=old&&now?now.total-old.total:null;
+ const difference=delta===null?'':delta===0?' Same best total.':' '+eu(Math.abs(delta))+(delta<0?' less':' more')+' for two.';
+ return changes.join(' · ')+'. Previously, '+describe(old)+'. Now, '+describe(now)+'.'+difference;
+}
+function detail(b){
+ if(!b)return '';
+ const transport=b.mode==='coach'?'Coach':'Car';
+ const connection=b.mode==='coach'?'Last coach '+b.coach+' · '+(b.slack<0?'missed by '+(-b.slack):b.slack+' spare')+' min':
+ b.recover?'Allow €148 and 165 min to retrieve the car.':'Parking for '+b.periods+' × 24 hours.';
+ return '<b>'+transport+' · '+(b.total===null?'Unavailable':eu(b.total))+'</b><p>'+connection+'</p><p>'+(b.home?'Home '+b.home+' · '+b.nights+' nights of care':'No ride home')+'</p>'+(b.reason?'<span class="tag warn">'+b.reason+'</span>':'');
+}
+function card({best:b,other},winner,index){
+ const win=b===winner,tag=b.reason|| (win?'Recommended':'Available');
+ const costs=b.costs?Object.entries(b.costs).filter(([k,n])=>n).map(([k,n])=>'<div class="line"><span>'+k+'</span><b>'+eu(n)+'</b></div>').join(''):'No total until a ride home is available.';
+ return '<details class="card '+(win?'win':'')+'" '+(index===0?'open':'')+'><summary class="main"><div><b>'+b.place+' · '+b.route+'</b><small>'+eu(b.flights)+' flights · '+b.mode+'</small></div><div><span class="tag '+(b.reason?'warn':win?'':'neutral')+'">'+tag+'</span></div><div><b>'+(b.home||'No connection')+'</b><small>'+(b.home?'Home · '+b.leave+'d leave each':'Choose another route')+'</small></div><div class="price">'+(b.total===null?'—':eu(b.total))+'<small>Cost for two</small></div></summary><div class="body"><div>'+costs+'</div><div class="box">Leave Galway '+b.depart+'<p>Land '+b.land+' · Ready '+b.ready+'</p><hr>'+detail(b)+(other?'<hr>'+detail(other):'')+'</div></div></details>';
+}
+function render(){
+ const n=id=>Number($(id).value);
+ $('changed').hidden=true;$('changed').textContent='';
+ if(['budget','pet'].some(id=>!$(id).value||!$(id).validity.valid)){
+ $('decision').textContent='Check your figures';$('take').textContent='Use non-negative whole euros within the limits.';$('advice').textContent='';$('list').innerHTML='';return}
+ const updated=!imported&&active('update'),quotes=updated?patch(sheet,example):sheet;
+ $('source').textContent=updated?'Simulated update':'SOURCE_LABEL';
+ const preferences={policy:$('policy').value,delay:n('delay'),pet:n('pet')*100,bags:n('bags'),budget:n('budget')*100,leave:n('leave'),early:active('early'),protect:active('protect')};
+ const {winner:w,routes,saving}=Homeward.assess(quotes,preferences);
+ if(updated||imported){$('changed').textContent=explainUpdate(quotes,preferences,w);$('changed').hidden=false}
+ $('advice').textContent=Homeward.advise(quotes,preferences);
+ $('decision').textContent=w?w.place+' via '+(w.route.startsWith('DUB')?'Dublin':'Knock')+' · '+eu(w.total):'Hold off for now';
+ let note='Check the constraints below. Try changing the ground transport or reducing the delay.';
+ if(w){
+ note='Home '+w.home+' by '+(w.mode==='drive'?'car':'coach')+'. Allow '+w.nights+' nights of care. ';
+ const next=routes[1]?.best;
+ if(saving===null)note+='Only one trip fits.';
+ else if(next.end<w.end){const mins=(w.end-next.end)/60000;
+ note+=next.route.split(' ')[0]+' gets you home '+Math.floor(mins/60)+'h '+(mins%60)+'m earlier for '+eu(saving)+' more.'}
+ else note+=saving?'Save '+eu(saving)+' against the next feasible trip.':'Same cost as the runner-up, home no later.';
+ }
+ $('take').textContent=note;
+ $('list').innerHTML=routes.map((r,i)=>card(r,w,i)).join('');
+}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=render);
+for(const id of ['early','update','protect'])$(id).onclick=()=>{$(id).setAttribute('aria-pressed',String(!active(id)));render()};
+$('reset').onclick=()=>{for(const [id,v] of Object.entries({budget:900,pet:32,bags:1,policy:'any',delay:0,leave:1}))$(id).value=v;for(const id of ['early','update','protect'])$(id).setAttribute('aria-pressed','false');render()};
+render();
+</script></body></html>

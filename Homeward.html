@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homeward • Galway trip desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#143633;font:15px/1.48 system-ui,sans-serif}
+main,nav{max-width:1150px;margin:auto;padding:0 4%}
+nav,.row,.pair,header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding-top:22px;padding-bottom:22px}.word{font-size:23px;letter-spacing:-1px;font-weight:800;display:flex;align-items:center;gap:9px}
+small,.small{font-size:13px;color:#516862}p,h1,h2,h3{margin:0}
+header{background:#103f3b;color:white;position:relative;overflow:hidden;padding:32px 36px;border-radius:22px}
+header>div{z-index:1}header svg{position:absolute;right:0;bottom:0;height:100%;opacity:.55}
+h1{font:normal clamp(30px,5vw,56px)/1.16 Georgia,serif;letter-spacing:-1.6px;margin:12px 0}
+#take{max-width:620px;color:#e3f7ef}h2{font-size:21px;letter-spacing:-.7px}b,strong{font-weight:680}
+.kicker{font-size:11px;font-weight:750;letter-spacing:1.55px;color:#f1ce7b;text-transform:uppercase}
+.tools{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:22px 0 15px}
+label{font-size:12px;color:#31544d;font-weight:650}button,input,select{font:inherit;color:inherit;cursor:pointer}
+input[type=number],select{width:100%;min-width:0;display:block;font-size:15px;font-weight:540;border:1px solid #cfd9d1;border-radius:10px;padding:10px;background:white;margin-top:5px;height:44px}
+button{border:1px solid #b5c9bf;background:transparent;padding:9px 14px;border-radius:30px;font-size:13px;font-weight:660}
+[hidden]{display:none!important}#changed{background:#ffefc7;color:#563f14;margin-top:12px}
+button:hover,button[aria-pressed=true]{background:#114b42;color:white}
+.row{flex-wrap:wrap;justify-content:flex-start;gap:8px}.row button:last-child{margin-left:auto}
+#result{margin:30px 0 12px}.card{background:white;border:1px solid #dfe4db;border-radius:16px;margin:10px 0;overflow:hidden}
+.win{border:2px solid #16816e}.tag{display:inline-block;background:#def6e9;color:#11594e;padding:4px 9px;border-radius:6px;font-size:12px;font-weight:650}
+.warn{background:#fff0d9;color:#894308}.neutral{background:#eff2ed;color:#405d55}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.main{display:grid;grid-template-columns:1.35fr 1fr 1fr .8fr;align-items:center;gap:10px;padding:18px 22px}
+.main b,.main small{display:block}.main b{font-size:17px}
+.main .price{text-align:right;font-size:24px;letter-spacing:-.7px;font-weight:750;font-variant-numeric:tabular-nums}
+.price small{letter-spacing:0;font-weight:500}.price small:after{content:" ＋"}details[open] .price small:after{content:" −"}
+.body{border-top:1px dashed #cfdad3;padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.line{display:flex;justify-content:space-between;border-bottom:1px solid #ebefea;padding:5px 0;font-size:14px;gap:8px}
+.box{padding:16px;background:#f2f7f2;border-radius:12px;align-self:start;font-size:14px}
+.box p{margin:8px 0}.box hr{border:0;border-top:1px solid #c9dbd1;margin:14px 0}
+footer{padding:20px 0 40px;color:#536861;font-size:13px}footer p{margin:10px 0}footer summary{font-weight:bold}
+@media(max-width:780px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.main{grid-template-columns:1fr 1fr;padding:14px}.main>div:nth-child(2){text-align:right}.body{grid-template-columns:1fr;gap:14px;padding:14px}header{padding:22px}header svg{opacity:.17}.row button:last-child{margin-left:0}.main b{font-size:15px}nav{flex-wrap:wrap}.pair{flex-wrap:wrap}.tools{gap:9px}button{padding:8px 11px}.main .price{font-size:21px}}
+@media(max-width:460px){.tools{grid-template-columns:1fr 1fr}.word{font-size:20px}.tag{font-size:11px}.main small{font-size:12px}}
+</style></head>
+<body><nav><span class="word"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#11594e"/><path d="M7 16L16 8L25 16M8 22Q12 18 16 22T24 22" fill="none" stroke="#f4d893" stroke-width="2.5"/></svg>Homeward</span><span class="tag neutral" id="source">Offline sample</span></nav>
+<main><header><svg viewBox="0 0 370 230" aria-hidden="true"><circle cx="298" cy="85" r="52" fill="#edc469"/><path fill="#257769" d="M0 230L126 119L167 151L210 102L370 179V230"/><path d="M0 230L224 166L260 175L370 125V230" fill="#60a891"/><path d="M20 74Q135 126 186 63T300 31" fill="none" stroke="#d7eedf" stroke-width="2" stroke-dasharray="6 6"/><path d="M282 27L315 26L291 44L294 32Z" fill="#fff"/></svg>
+<div aria-live="polite"><div class="kicker">From Galway · 22–26 Oct 2027 · Two adults</div><h1 id="decision">Where to?</h1><p id="take"></p></div></header>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+<section class="tools" aria-label="Travel preferences">
+<label>Budget for two (€)<input id="budget" type="number" min="0" max="100000" step="1" value="900"></label>
+<label>Pet care / night (€)<input id="pet" type="number" min="0" max="10000" value="32"></label>
+<label>Return bags<select id="bags"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+<label>Leave each (days)<select id="leave"><option>0</option><option selected>1</option><option>2</option></select></label>
+<label>Travel to airport<select id="policy"><option value="any">Cheapest</option><option value="coach">Coach</option><option value="drive">Drive</option></select></label>
+<label>Landing delay<select id="delay"><option value="0">On time</option><option value="20">+20 min</option><option value="40">+40 min</option><option value="90">+90 min</option></select></label></section>
+<div class="row"><button id="early" aria-pressed="false">Home by midnight</button><button id="protect" aria-pressed="false">Allow for 40 more min</button><button id="update" aria-pressed="false">Try €112 Knock fare</button><button id="reset">Reset</button></div>
+<div class="box" id="changed" role="status" hidden></div>
+<div class="pair" id="result"><h2>Door to door</h2><small>Fictional travellers Sol &amp; Kit · Sample quotes only</small></div>
+<div class="box" id="advice" style="background:#e2eee7;margin:12px 0" role="status"></div><div id="list"></div>
+<footer><details><summary>How the agent decides ＋</summary><p>All prices, routes, times and services are invented. DUB means Dublin and NOC means Knock. Compare return fares for two, then choose a coach or a car for each trip. Driving back from another airport requires a €148 private transfer taking 165 minutes to collect the parked car. Each started 24 hours of parking is charged. The €10 per person sample fee applies only on departure from Knock.</p>
+<p>The outbound journey includes two hours at the airport. Allow 40 minutes from landing to the last available coach or car. Pet care is charged per Galway midnight crossed. Each weekday with absence overlapping 09:00–17:00 costs a full leave day per person, except 25 October. Leave is a limit, with no cash value. Home by midnight means before the end of the scheduled landing date.</p>
+<p>Allow for 40 more min checks the same flight and transport twice. It uses your selected delay, then adds a further 40 minutes. Both scenarios must meet every limit. The price shown is for the selected delay. Choose the lowest feasible total, breaking ties by earlier homecoming. Connection times use the supplied gap and minimum. The sample fare drop sets Knock–Porto to €112 per person. All times are Irish local time. No bookings or live schedules.</p></details><p>Homeward · A fictional planning exercise for two. No traveller data is collected.</p></footer></main>
+<script>
+'use strict';
+// All prices in cents. All timestamps are instants, displayed in Galway time.
+const Homeward=(()=>{
+const airports={
+ DUB:{drive:155,coach:180,road:2950,bus:1700,park:1300,fee:0},
+ NOC:{drive:90,coach:110,road:1450,bus:1400,park:800,fee:1000}
+};
+const defaults={bags:1,pet:3200,delay:0,leave:1,budget:90000,parking:100,policy:'any',early:false,protect:false};
+const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const day=86400000, minute=60000;
+function local(ms){
+ const p=Object.fromEntries(fmt.formatToParts(ms).map(x=>[x.type,x.value]));
+ const date=p.year+'-'+p.month+'-'+p.day;
+ return {date,day:Date.parse(date)/day,clock:60*Number(p.hour)+Number(p.minute),
+  display:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(date).getUTCDay()]+' '+p.day+' '+p.hour+':'+p.minute};
+}
+function work(a,b){
+ let days=0;
+ for(let i=a.day;i<=b.day;i++){
+  const d=new Date(i*day);
+  if([0,6].includes(d.getUTCDay())||d.toISOString().slice(0,10)==='2027-10-25')continue;
+  if((i>a.day||a.clock<1020)&&(i<b.day||b.clock>540))days++;
+ }
+ return days;
+}
+function check(v){if(!v)throw Error('Invalid fictional itinerary or preference')}
+function integer(n,limit=1e7){check(Number.isSafeInteger(n)&&n>=0&&n<=limit)}
+function valid(q){
+ check(typeof q.id==='string'&&typeof q.place==='string'&&/^[a-z]{2,12}$/.test(q.id)&&/^[A-Za-z ]{2,24}$/.test(q.place));
+ check(Object.hasOwn(airports,q.out)&&Object.hasOwn(airports,q.back));
+ for(const k of ['takeoff','landing','last']){
+  const t=q[k];check(typeof t==='string'&&Number.isFinite(Date.parse(t))&&new Date(t).toISOString().replace(':00.000Z','Z')===t);
+ }
+ const span=Date.parse(q.landing)-Date.parse(q.takeoff);
+ check(span>0&&span<=30*day);
+ for(const k of ['fare','bag','stay','local','food'])integer(q[k]);
+ if(q.gap!==undefined||q.minimum!==undefined){integer(q.gap);integer(q.minimum)}
+}
+function plan(q,p,mode){
+ const a=airports[q.out],b=airports[q.back],car=mode==='drive',split=q.out!==q.back;
+ const outbound=Date.parse(q.takeoff),land=Date.parse(q.landing)+p.delay*minute;
+ const start=outbound-(120+a[mode])*minute,ready=land+40*minute;
+ const last=Date.parse(q.last),slack=(last-ready)/minute;
+ // A booked private transfer to the original car park is available in the synthetic world.
+ const recover=car&&split,atCar=ready+(recover?165:0)*minute;
+ const end=car?atCar+a.drive*minute:last+b.coach*minute;
+ const depart=local(start),home=local(end),arrive=local(land);
+ const missed=!car&&slack<0;
+ const nights=home.day-depart.day,leave=missed?null:work(depart,home);
+ const periods=Math.ceil((atCar-(outbound-120*minute))/day);
+ const costs={'Flights for two':2*q.fare,'Bags':p.bags*q.bag,'Knock departure':2*a.fee,
+  'Road or coaches':car?2*a.road:2*(a.bus+b.bus),'Car retrieval':recover?14800:0,
+  'Parking':car?Math.round(periods*a.park*p.parking/100):0,'Airport transfers abroad':q.local,
+  'Accommodation':q.stay,'Meals':q.food,'Pet care':nights*p.pet};
+ const total=Object.values(costs).reduce((x,y)=>x+y,0);
+ const reason=q.gap<q.minimum?'Connection '+q.gap+' min · needs '+q.minimum:
+  missed?'Last coach missed by '+(-slack)+' min':
+  p.early&&home.day>local(Date.parse(q.landing)).day?'Home after return day':
+  leave>p.leave?'Needs '+leave+' leave day(s) per person':
+  total>p.budget?money(total-p.budget)+' over budget':'';
+ return {id:q.id,place:q.place,route:q.out+' → '+q.back,mode,reason,
+  land:arrive.display,depart:depart.display,home:missed?null:home.display,
+  overnight:!missed&&home.day>arrive.day,ready:local(ready).display,coach:local(last).display,slack,
+  leave:missed?null:leave,nights:missed?null:nights,recover,periods:car?periods:0,
+  end:missed?null:end,costs:missed?null:costs,total:missed?null:total,flights:q.fare*2};
+}
+function money(n){return '€'+(n/100).toFixed(n%100?2:0)}
+function assess(quotes,options={}){
+ const p={...defaults,...options};
+ check(typeof p.early==='boolean');check(typeof p.protect==='boolean');integer(p.bags,4);integer(p.pet);integer(p.leave,30);integer(p.delay,1440);integer(p.budget);integer(p.parking,500);
+ check(['any','coach','drive'].includes(p.policy));
+ check(Array.isArray(quotes)&&quotes.length>0&&quotes.length<=40&&new Set(quotes.map(q=>q.id)).size===quotes.length);
+ const routes=quotes.map(q=>{
+  valid(q);
+  const variants=['coach','drive'].filter(m=>p.policy==='any'||m===p.policy).map(m=>{
+   const candidate=plan(q,p,m);
+   if(p.protect&&!candidate.reason){
+    // Keep the booked route and ground mode. A different flight cannot rescue a missed bus.
+    const stress=plan(q,{...p,delay:p.delay+40},m);
+    candidate.stress={home:stress.home,total:stress.total,reason:stress.reason,nights:stress.nights};
+    if(stress.reason)candidate.reason='With 40 more minutes · '+stress.reason;
+   }
+   return candidate;
+  });
+  variants.sort((a,b)=>Number(!!a.reason)-Number(!!b.reason)||(a.total??Infinity)-(b.total??Infinity)||a.end-b.end);
+  return {best:variants[0],other:variants[1]};
+ }).sort((a,b)=>Number(!!a.best.reason)-Number(!!b.best.reason)||(a.best.total??Infinity)-(b.best.total??Infinity)||a.best.end-b.best.end);
+ const viable=routes.filter(r=>!r.best.reason),winner=viable[0]?.best||null;
+ const saving=viable.length>1?viable[1].best.total-winner.total:null;
+ return {routes,winner,saving};
+}
+// Search a small space of counterfactuals without silently relaxing hard constraints.
+function advise(quotes,options={}){
+ const p={...defaults,...options};
+ const {winner:w}=assess(quotes,p);
+ if(!w){
+  const switches=[
+   ['Changing to the cheapest ground option',{policy:'any'}],
+   ['Leaving one bag at home',{bags:p.bags-1}],
+   ['Allowing a later return',{early:false}],
+   ['Adding a leave day each',{leave:p.leave+1}],
+   ['Raising the budget',{budget:10000000}]
+  ];
+  for(const [action,delta] of switches){
+   if(delta.bags<0||delta.leave>30)continue;
+   const candidate=assess(quotes,{...p,...delta}).winner;
+   if(candidate)return action+' would make '+candidate.place+' ('+candidate.route+') possible at '+money(candidate.total)+'. No changes applied.';
+  }
+  return 'No single change works. Check the transfer times and look for another quote.';
+ }
+ if(p.protect){
+  const s=w.stress;
+  return 'Same flight and '+(w.mode==='drive'?'car':'coach')+' with 40 more minutes of delay · home '+s.home+' · '+s.nights+' nights of care · '+money(s.total)+' for two.';
+ }
+ if(p.delay>1400)return 'Delay beyond the 24-hour test range. Recheck the return journey.';
+ const late=assess(quotes,{...p,delay:Math.min(1440,p.delay+40)}).winner;
+ const shift='Another 40 min of delay';
+ if(!late)return shift+' leaves no feasible trip. Arrange a backup before booking.';
+ if(late.id!==w.id||late.mode!==w.mode)return shift+' changes the pre-booking pick to '+late.place+' ('+late.route+', '+late.mode+') at '+money(late.total)+'.';
+ if(late.total!==w.total)return shift+' changes your total to '+money(late.total)+'. Check parking and sitter cover.';
+ return 'With another 40 min of delay, the same plan still wins. Expect to get home '+late.home+'.';
+}
+return {assess,advise,local,money,defaults};
+})();
+if(typeof module!=='undefined')module.exports=Homeward;
+
+function patch(original,value){
+ if(value?.sheet!=='homeward-v1'||!value.fares||Array.isArray(value.fares)||typeof value.fares!=='object'||
+   Object.keys(value).length!==2||!Object.keys(value.fares).length)throw Error('Unexpected quote format');
+ for(const [id,fare] of Object.entries(value.fares)){
+  if(!original.some(q=>q.id===id)||!Number.isSafeInteger(fare)||fare<1||fare>1000000)throw Error('Unknown quote or invalid fare');
+ }
+ return original.map(q=>({...q,fare:value.fares[q.id]??q.fare}));
+}
+const baseline=[{"id":"bay","place":"Porto","out":"DUB","back":"DUB","takeoff":"2027-10-22T21:15Z","landing":"2027-10-25T21:55Z","fare":8800,"bag":3800,"stay":22500,"local":3400,"food":10800,"last":"2027-10-25T22:20Z"},{"id":"hill","place":"Porto","out":"NOC","back":"NOC","takeoff":"2027-10-22T20:15Z","landing":"2027-10-25T17:10Z","fare":13400,"bag":2700,"stay":22500,"local":3400,"food":10800,"last":"2027-10-25T18:15Z"},{"id":"loop","place":"Paris","out":"NOC","back":"DUB","takeoff":"2027-10-22T19:55Z","landing":"2027-10-25T18:00Z","fare":9500,"bag":3000,"stay":25500,"local":5600,"food":13500,"last":"2027-10-25T21:20Z"},{"id":"arch","place":"Rome","out":"DUB","back":"DUB","takeoff":"2027-10-22T16:30Z","landing":"2027-10-25T15:00Z","fare":6900,"bag":2500,"stay":21600,"local":2900,"food":10600,"last":"2027-10-25T17:30Z","gap":35,"minimum":75}],sheet=[{"id":"bay","place":"Porto","out":"DUB","back":"DUB","takeoff":"2027-10-22T21:15Z","landing":"2027-10-25T21:55Z","fare":8800,"bag":3800,"stay":22500,"local":3400,"food":10800,"last":"2027-10-25T22:20Z"},{"id":"hill","place":"Porto","out":"NOC","back":"NOC","takeoff":"2027-10-22T20:15Z","landing":"2027-10-25T17:10Z","fare":13400,"bag":2700,"stay":22500,"local":3400,"food":10800,"last":"2027-10-25T18:15Z"},{"id":"loop","place":"Paris","out":"NOC","back":"DUB","takeoff":"2027-10-22T19:55Z","landing":"2027-10-25T18:00Z","fare":9500,"bag":3000,"stay":25500,"local":5600,"food":13500,"last":"2027-10-25T21:20Z"},{"id":"arch","place":"Rome","out":"DUB","back":"DUB","takeoff":"2027-10-22T16:30Z","landing":"2027-10-25T15:00Z","fare":6900,"bag":2500,"stay":21600,"local":2900,"food":10600,"last":"2027-10-25T17:30Z","gap":35,"minimum":75}],example={"sheet":"homeward-v1","fares":{"hill":11200}};
+const $=id=>document.getElementById(id),eu=Homeward.money;
+const active=id=>$(id).getAttribute('aria-pressed')==='true';
+// Compare the previous and current best under identical preferences.
+const imported='Offline sample'!=='Offline sample';
+$('update').hidden=imported;
+function explainUpdate(quotes,p,now){
+ const changes=quotes.filter(q=>q.fare!==baseline.find(o=>o.id===q.id)?.fare).map(q=>{
+  const old=baseline.find(o=>o.id===q.id);
+  return q.place+' '+q.out+' → '+q.back+' '+eu(old.fare)+' → '+eu(q.fare)+' each';
+ });
+ if(!changes.length)return 'Quote checked · no fare changes.';
+ const old=Homeward.assess(baseline,p).winner;
+ const describe=w=>w?w.place+' '+w.route+' by '+(w.mode==='drive'?'car':'coach')+' '+eu(w.total):'no trip fits';
+ const delta=old&&now?now.total-old.total:null;
+ const difference=delta===null?'':delta===0?' Same best total.':' '+eu(Math.abs(delta))+(delta<0?' less':' more')+' for two.';
+ return changes.join(' · ')+'. Previously, '+describe(old)+'. Now, '+describe(now)+'.'+difference;
+}
+function detail(b){
+ if(!b)return '';
+ const transport=b.mode==='coach'?'Coach':'Car';
+ const connection=b.mode==='coach'?'Last coach '+b.coach+' · '+(b.slack<0?'missed by '+(-b.slack):b.slack+' spare')+' min':
+ b.recover?'Allow €148 and 165 min to retrieve the car.':'Parking for '+b.periods+' × 24 hours.';
+ return '<b>'+transport+' · '+(b.total===null?'Unavailable':eu(b.total))+'</b><p>'+connection+'</p><p>'+(b.home?'Home '+b.home+' · '+b.nights+' nights of care':'No ride home')+'</p>'+(b.reason?'<span class="tag warn">'+b.reason+'</span>':'');
+}
+function card({best:b,other},winner,index){
+ const win=b===winner,tag=b.reason|| (win?'Recommended':'Available');
+ const costs=b.costs?Object.entries(b.costs).filter(([k,n])=>n).map(([k,n])=>'<div class="line"><span>'+k+'</span><b>'+eu(n)+'</b></div>').join(''):'No total until a ride home is available.';
+ return '<details class="card '+(win?'win':'')+'" '+(index===0?'open':'')+'><summary class="main"><div><b>'+b.place+' · '+b.route+'</b><small>'+eu(b.flights)+' flights · '+b.mode+'</small></div><div><span class="tag '+(b.reason?'warn':win?'':'neutral')+'">'+tag+'</span></div><div><b>'+(b.home||'No connection')+'</b><small>'+(b.home?'Home · '+b.leave+'d leave each':'Choose another route')+'</small></div><div class="price">'+(b.total===null?'—':eu(b.total))+'<small>Cost for two</small></div></summary><div class="body"><div>'+costs+'</div><div class="box">Leave Galway '+b.depart+'<p>Land '+b.land+' · Ready '+b.ready+'</p><hr>'+detail(b)+(other?'<hr>'+detail(other):'')+'</div></div></details>';
+}
+function render(){
+ const n=id=>Number($(id).value);
+ $('changed').hidden=true;$('changed').textContent='';
+ if(['budget','pet'].some(id=>!$(id).value||!$(id).validity.valid)){
+ $('decision').textContent='Check your figures';$('take').textContent='Use non-negative whole euros within the limits.';$('advice').textContent='';$('list').innerHTML='';return}
+ const updated=!imported&&active('update'),quotes=updated?patch(sheet,example):sheet;
+ $('source').textContent=updated?'Simulated update':'Offline sample';
+ const preferences={policy:$('policy').value,delay:n('delay'),pet:n('pet')*100,bags:n('bags'),budget:n('budget')*100,leave:n('leave'),early:active('early'),protect:active('protect')};
+ const {winner:w,routes,saving}=Homeward.assess(quotes,preferences);
+ if(updated||imported){$('changed').textContent=explainUpdate(quotes,preferences,w);$('changed').hidden=false}
+ $('advice').textContent=Homeward.advise(quotes,preferences);
+ $('decision').textContent=w?w.place+' via '+(w.route.startsWith('DUB')?'Dublin':'Knock')+' · '+eu(w.total):'Hold off for now';
+ let note='Check the constraints below. Try changing the ground transport or reducing the delay.';
+ if(w){
+ note='Home '+w.home+' by '+(w.mode==='drive'?'car':'coach')+'. Allow '+w.nights+' nights of care. ';
+ const next=routes[1]?.best;
+ if(saving===null)note+='Only one trip fits.';
+ else if(next.end<w.end){const mins=(w.end-next.end)/60000;
+ note+=next.route.split(' ')[0]+' gets you home '+Math.floor(mins/60)+'h '+(mins%60)+'m earlier for '+eu(saving)+' more.'}
+ else note+=saving?'Save '+eu(saving)+' against the next feasible trip.':'Same cost as the runner-up, home no later.';
+ }
+ $('take').textContent=note;
+ $('list').innerHTML=routes.map((r,i)=>card(r,w,i)).join('');
+}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=render);
+for(const id of ['early','update','protect'])$(id).onclick=()=>{$(id).setAttribute('aria-pressed',String(!active(id)));render()};
+$('reset').onclick=()=>{for(const [id,v] of Object.entries({budget:900,pet:32,bags:1,policy:'any',delay:0,leave:1}))$(id).value=v;for(const id of ['early','update','protect'])$(id).setAttribute('aria-pressed','false');render()};
+render();
+</script></body></html>

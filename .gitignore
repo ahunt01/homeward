@@ -1,0 +1,9 @@
+PROGRESS.md
+ENTRY.md
+example.html
+box-result.html
+*.tmp
+.env*
+*.mp4
+__pycache__/
+github-result.html
