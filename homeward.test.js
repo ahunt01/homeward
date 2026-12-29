@@ -172,7 +172,7 @@ test('GitHub connector reads only the known quote file via the internal gateway'
  const {fromGitHub}=require('./box');
  const value=Buffer.from(JSON.stringify(e));
  const data={path:'box-update.json',type:'file',content:value.toString('base64')+'\n',size:value.length,encoding:'base64'};
- const find=provider=>{assert.equal(provider,'github');return {match:'connected',connector:{gateway_base_url:'http://sprite.internal/v1/gateway/demo/github'}}};
+ const find=provider=>{assert.equal(provider,'api.github.com');return {match:'connected',connector:{gateway_base_url:'http://sprite.internal/v1/gateway/demo/github'}}};
  let calls=0;
  const changed=await fromGitHub(q,'sample/homeward',find,async(url,options)=>{
   calls++;assert.equal(url,'http://sprite.internal/v1/gateway/demo/github/repos/sample/homeward/contents/box-update.json');
