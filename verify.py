@@ -54,7 +54,7 @@ process.env.BOX_FILE_ID='112233';
 const assert=require('node:assert/strict');
 require('node:child_process').execFileSync=(cmd,args)=>{
  assert.equal(cmd,'sprite-env');
- assert.deepEqual(args,['connectors','find','github']);
+ assert.deepEqual(args,['connectors','find','api.github.com']);
  return JSON.stringify({match:'connected',connector:{gateway_base_url:'http://sprite.internal/v1/gateway/mock/github'}});
 };
 global.fetch=async (url,options)=>{
