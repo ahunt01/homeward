@@ -52,7 +52,7 @@ async function readQuote(provider,discover,get,suffix){
 // A single read from the public Homeward repo, without following download URLs.
 async function fromGitHub(original,repository,discover=gateway,get=fetch){
  if(typeof repository!=='string'||!(/^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}\/homeward$/i.test(repository)))throw Error('Select the Homeward repository');
- const f=await readQuote('github',discover,get,()=>'/repos/'+repository+'/contents/box-update.json');
+ const f=await readQuote('api.github.com',discover,get,()=>'/repos/'+repository+'/contents/box-update.json');
  if(f.type!=='file'||f.path!=='box-update.json'||f.encoding!=='base64'||typeof f.content!=='string')throw Error('Unexpected quote resource');
  const encoded=f.content.replace(/[\r\n]/g,'');
  const bytes=Buffer.from(encoded,'base64');
