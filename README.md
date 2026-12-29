@@ -33,15 +33,17 @@ The decision engine enumerates coach and car plans, checks time and cost constra
 
 ## Sprite 2 and GitHub
 
-On a free Sprite 2 with access to the intended GitHub connector, run the following from the project directory. The repository must already contain the sample file. Replace OWNER with the repository owner.
+On a free Sprite 2 with an authorised Custom API connector for the public GitHub REST API, run the following from the project directory. The repository must already contain the sample file. Replace OWNER with the repository owner.
 
 ```sh
 HOMEWARD_REPO=OWNER/homeward node agent.js --github
 ```
 
-The program discovers the GitHub gateway inside the Sprite. It makes one GET for the bundled `box-update.json` on the default branch and does not follow download links. Both connectors use the same file format. It validates the returned quote and writes a private github-result.html with the comparison. The expected change is from €820 via Dublin to €787 via Knock. If access or validation fails the command exits unsuccessfully. Never use an old report as evidence of success. Local tests use a mock service.
+The program discovers the Custom API gateway by its upstream hostname, api.github.com, inside the Sprite. It makes one GET for the bundled `box-update.json` on the default branch and does not follow download links. Both connectors use the same file format. It validates the returned quote and writes a private github-result.html with the comparison. The expected change is from €820 via Dublin to €787 via Knock. If access or validation fails the command exits unsuccessfully. Never use an old report as evidence of success. Local tests use a mock service.
 
-The agent only needs read access to that file. Check the permissions offered by the provider and restrict access to the intended Sprite. Never put keys or tokens in the code.
+**Verified live on 29 December 2026:** a real Fly Sprite 2 ran the tests and the public agent CLI, read the fictional quote patch through the Custom API gateway, and generated a report. The initial €820 Dublin plan (home Tuesday 02:10, four nights of pet care) changed to the €787 Knock plan (home Monday 20:20, three nights). The published video is a separate local simulation with fictional quotes. Neither result represents live airfare search.
+
+The public-only connector uses base https://api.github.com and the non-secret custom header X-GitHub-Api-Version: 2026-03-10. No GitHub token is required for public contents. Restrict its access to the dedicated Sprite prefix. The agent only reads the bundled synthetic file. Check permissions and never put keys or tokens in the code.
 
 ## Alternative connector on Sprite 2 with Box
 
